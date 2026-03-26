@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko" data-canopy-page="card"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<link rel="manifest" href="../manifest.json"/>
+<meta name="theme-color" content="#2e7d32"/>
+<meta name="color-scheme" content="light"/>
+<meta name="application-name" content="Canopy"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Canopy"/>
+<link rel="icon" type="image/svg+xml" href="../icons/icon.svg"/>
+<link rel="apple-touch-icon" href="../icons/icon-192.png"/>
+<link rel="apple-touch-icon" href="../icons/icon.svg"/>
+<link rel="stylesheet" href="../canopy-pwa.css"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#f4faff",
+              "secondary-fixed-dim": "#b4cad6",
+              "surface-dim": "#cfdce4",
+              "surface-container-lowest": "#ffffff",
+              "secondary": "#4c616c",
+              "outline-variant": "#c1c7d0",
+              "tertiary-fixed-dim": "#ffb3ac",
+              "tertiary": "#690008",
+              "on-primary-fixed-variant": "#00497b",
+              "tertiary-container": "#940010",
+              "on-tertiary-fixed-variant": "#930010",
+              "on-primary-container": "#87baf3",
+              "on-secondary-container": "#526772",
+              "on-tertiary-container": "#ff9b92",
+              "surface-tint": "#296195",
+              "on-surface": "#111d23",
+              "surface-container-high": "#ddeaf2",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#d7e4ec",
+              "on-surface-variant": "#42474f",
+              "inverse-primary": "#9ccaff",
+              "error": "#ba1a1a",
+              "background": "#f4faff",
+              "on-error-container": "#93000a",
+              "outline": "#727780",
+              "on-background": "#111d23",
+              "secondary-container": "#cfe6f2",
+              "primary-fixed-dim": "#9ccaff",
+              "on-error": "#ffffff",
+              "primary-container": "#004a7c",
+              "on-tertiary-fixed": "#410003",
+              "secondary-fixed": "#cfe6f2",
+              "primary-fixed": "#d0e4ff",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#263238",
+              "inverse-on-surface": "#e6f3fb",
+              "surface-container": "#e3f0f8",
+              "surface": "#f4faff",
+              "surface-container-low": "#e9f6fd",
+              "on-secondary-fixed-variant": "#354a53",
+              "on-secondary-fixed": "#071e27",
+              "tertiary-fixed": "#ffdad6",
+              "surface-variant": "#d7e4ec",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed": "#001d35",
+              "error-container": "#ffdad6",
+              "primary": "#003358"
+            },
+            fontFamily: {
+              "headline": ["Newsreader", "serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.5rem", "xl": "1rem", "2xl": "1.5rem", "3xl": "2.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+        .font-serif { font-family: 'Newsreader', serif; }
+        .font-sans { font-family: 'Manrope', sans-serif; }
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-[#f4faff] dark:bg-[#001c31] sticky top-0 z-50 flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-3 active:scale-95 duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-[#003358] dark:text-[#e1f3ff] text-2xl" data-icon="menu">menu</span>
+<h1 class="text-[#003358] dark:text-[#e1f3ff] font-serif lowercase text-2xl tracking-tight leading-none">canopy card</h1>
+</div>
+<div class="flex items-center gap-0.5">
+<button type="button" id="card-header-export-all-btn" class="text-outline hover:text-primary dark:text-slate-500 dark:hover:text-blue-300 p-2 rounded-full transition-colors active:scale-95" title="전체 카드 TXT 내보내기" aria-label="전체 카드 TXT 내보내기">
+<span class="material-symbols-outlined text-[22px]">download</span>
+</button>
+<button type="button" id="card-header-export-pack-btn" class="text-outline hover:text-primary dark:text-slate-500 dark:hover:text-blue-300 p-2 rounded-full transition-colors active:scale-95" title="동기화용 canopy-pack (JSON)" aria-label="동기화용 JSON 팩 내보내기">
+<span class="material-symbols-outlined text-[22px]">sync_alt</span>
+</button>
+<button type="button" id="card-header-import-btn" class="text-outline hover:text-primary dark:text-slate-500 dark:hover:text-blue-300 p-2 rounded-full transition-colors active:scale-95" title="TXT 또는 JSON 가져오기 (기존 카드 덮어쓰기)" aria-label="TXT 또는 JSON 가져오기">
+<span class="material-symbols-outlined text-[22px]">upload_file</span>
+</button>
+<input type="file" id="card-header-import-file" class="sr-only" accept=".txt,.json,text/plain,application/json,.TXT,.JSON" tabindex="-1" aria-hidden="true"/>
+</div>
+</header>
+<!-- Main Content Area — 과별 카드는 app-common.js가 채움 -->
+<main class="flex-1 px-6 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] pt-6 overflow-y-auto bg-background">
+<div class="max-w-4xl mx-auto space-y-10" id="card-page-root">
+<div id="card-toolbar-slot"></div>
+<div id="card-specialty-sections" class="space-y-12"></div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0px_-4px_16px_rgba(17,29,35,0.04)] border-t border-[#e9f6fd] dark:border-slate-800">
+<!-- Home -->
+<a class="flex items-center justify-center text-[#727780] dark:text-slate-500 p-3 hover:text-[#003358] dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="home">home</span>
+</a>
+<!-- Edit Note -->
+<a class="flex items-center justify-center text-[#727780] dark:text-slate-500 p-3 hover:text-[#003358] dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="edit_note">edit_note</span>
+</a>
+<!-- Layers (Active) -->
+<a class="flex items-center justify-center bg-[#e9f6fd] dark:bg-blue-900/30 text-[#003358] dark:text-blue-200 rounded-xl p-3" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="layers" style="font-variation-settings: 'FILL' 1;">layers</span>
+</a>
+<!-- Hub -->
+<a class="flex items-center justify-center text-[#727780] dark:text-slate-500 p-3 hover:text-[#003358] dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="hub">hub</span>
+</a>
+<!-- Reference -->
+<a class="flex items-center justify-center text-[#727780] dark:text-slate-500 p-3 hover:text-[#003358] dark:hover:text-blue-300" href="#" aria-label="Reference">
+<span class="material-symbols-outlined text-2xl" data-icon="menu_book">menu_book</span>
+</a>
+</nav>
+<script>
+(function () {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get("clearstate") === "1") {
+      localStorage.removeItem("canopyAppStateV1");
+      p.delete("clearstate");
+      var q = p.toString();
+      window.location.replace(window.location.pathname + (q ? "?" + q : "") + window.location.hash);
+    }
+  } catch (e) {}
+})();
+</script>
+<script src="https://unpkg.com/dexie@4.0.10/dist/dexie.min.js" crossorigin="anonymous"></script>
+<script src="../canopy-db.js?v=20250327b"></script>
+<script src="../clinical-demo-seed.js?v=20250327b"></script>
+<script src="../app-common.js?v=20250327b"></script>
+</body></html>

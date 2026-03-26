@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="ko" data-canopy-page="mindmap"><head>
+<meta charset="utf-8"/>
+<meta name="canopy-page" content="mindmap"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<link rel="manifest" href="../manifest.json"/>
+<meta name="theme-color" content="#2e7d32"/>
+<meta name="color-scheme" content="light"/>
+<meta name="application-name" content="Canopy"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Canopy"/>
+<link rel="icon" type="image/svg+xml" href="../icons/icon.svg"/>
+<link rel="apple-touch-icon" href="../icons/icon-192.png"/>
+<link rel="apple-touch-icon" href="../icons/icon.svg"/>
+<link rel="stylesheet" href="../canopy-pwa.css"/>
+<title>Clinical Analysis - Mindmap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#cfe6f2",
+              "inverse-primary": "#9ccaff",
+              "on-primary": "#ffffff",
+              "background": "#f4faff",
+              "on-secondary-fixed-variant": "#354a53",
+              "tertiary-fixed-dim": "#ffb3ac",
+              "surface-container-highest": "#d7e4ec",
+              "primary": "#003358",
+              "on-tertiary": "#ffffff",
+              "surface-container-low": "#e9f6fd",
+              "secondary": "#4c616c",
+              "on-error": "#ffffff",
+              "surface-tint": "#296195",
+              "on-tertiary-fixed-variant": "#930010",
+              "inverse-surface": "#263238",
+              "on-secondary-fixed": "#071e27",
+              "outline-variant": "#c1c7d0",
+              "on-surface-variant": "#42474f",
+              "primary-container": "#004a7c",
+              "on-surface": "#111d23",
+              "surface-variant": "#d7e4ec",
+              "surface-container-high": "#ddeaf2",
+              "tertiary": "#690008",
+              "tertiary-fixed": "#ffdad6",
+              "surface-container": "#e3f0f8",
+              "on-tertiary-fixed": "#410003",
+              "on-primary-fixed-variant": "#00497b",
+              "surface-bright": "#f4faff",
+              "inverse-on-surface": "#e6f3fb",
+              "secondary-fixed-dim": "#b4cad6",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#d0e4ff",
+              "on-primary-fixed": "#001d35",
+              "on-secondary-container": "#526772",
+              "surface": "#f4faff",
+              "error-container": "#ffdad6",
+              "on-tertiary-container": "#ff9b92",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#87baf3",
+              "error": "#ba1a1a",
+              "surface-dim": "#cfdce4",
+              "primary-fixed-dim": "#9ccaff",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed": "#cfe6f2",
+              "outline": "#727780",
+              "tertiary-container": "#940010",
+              "on-background": "#111d23"
+            },
+            fontFamily: {
+              "headline": ["Newsreader", "serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.5rem", "xl": "1rem", "2xl": "1.5rem", "3xl": "2.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .mindmap-canvas {
+            background-image: radial-gradient(#d1dce5 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            overscroll-behavior: contain;
+            touch-action: pan-y pinch-zoom;
+        }
+        #mindmap-node-layer {
+            isolation: isolate;
+        }
+        #mindmap-main-card {
+            touch-action: manipulation;
+            flex-shrink: 0;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+        /* Unified typography for Korean - Rounded feeling */
+        :lang(ko) {
+            word-break: keep-all;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background antialiased overflow-hidden h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 left-0 sticky flex items-center justify-between px-6 h-16 bg-[#e9f6fd] dark:bg-[#002a47] z-50">
+<div class="flex items-center gap-4">
+<button class="text-[#003358] dark:text-[#e1f3ff] hover:bg-[#e9f6fd] dark:hover:bg-[#002a47] transition-colors active:scale-95 duration-150 p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline text-[1.65rem] lowercase tracking-tight text-[#003358] dark:text-[#e1f3ff]">canopy mindmap</h1>
+</div>
+</header>
+<!-- Workspace / Mind Map Canvas -->
+<main class="flex-1 flex flex-col min-h-0 overflow-hidden">
+<div class="hidden shrink-0 flex flex-wrap justify-center gap-2 px-4 py-2.5 border-b border-outline-variant/20 bg-[#e9f6fd]/95 dark:bg-[#002a47]/95 backdrop-blur-sm z-[45]" id="mindmap-neighbor-filter" aria-hidden="true">
+<button type="button" data-mindmap-neighbor-cat="all" class="mindmap-neighbor-chip px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide border border-outline-variant/30 bg-white text-on-surface dark:bg-[#003358] dark:text-[#e1f3ff] dark:border-[#004a7c]">전체</button>
+<button type="button" data-mindmap-neighbor-cat="concept" class="mindmap-neighbor-chip px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide border border-outline-variant/30 bg-white text-slate-500 dark:bg-[#002235] dark:text-slate-300">concept</button>
+<button type="button" data-mindmap-neighbor-cat="disease" class="mindmap-neighbor-chip px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide border border-outline-variant/30 bg-white text-slate-500 dark:bg-[#002235] dark:text-slate-300">disease</button>
+<button type="button" data-mindmap-neighbor-cat="diagnosis" class="mindmap-neighbor-chip px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide border border-outline-variant/30 bg-white text-slate-500 dark:bg-[#002235] dark:text-slate-300">diagnosis</button>
+<button type="button" data-mindmap-neighbor-cat="treatment" class="mindmap-neighbor-chip px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide border border-outline-variant/30 bg-white text-slate-500 dark:bg-[#002235] dark:text-slate-300">treatment</button>
+</div>
+<div class="flex-1 relative mindmap-canvas overflow-y-auto overflow-x-hidden p-6 md:p-8 flex flex-col items-center min-h-0 pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))]">
+<!-- Node Layout Container: h-full 제거 → 카드가 길어지면 영역이 늘어나 스크롤로 전체 확인 -->
+<div id="mindmap-node-layer" class="relative w-full max-w-6xl z-[1] flex flex-col items-center justify-center min-h-[max(min(560px,65dvh),calc(100dvh-10.5rem))]">
+<svg id="mindmap-lines-svg" class="absolute inset-0 w-full h-full pointer-events-none opacity-25 z-[5]" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<line stroke="#727780" stroke-width="1.5" x1="50%" x2="25%" y1="50%" y2="25%"></line>
+<line stroke="#727780" stroke-width="1.5" x1="50%" x2="75%" y1="50%" y2="20%"></line>
+<line stroke="#727780" stroke-width="1.5" x1="50%" x2="20%" y1="50%" y2="75%"></line>
+<line stroke="#727780" stroke-width="1.5" x1="50%" x2="70%" y1="50%" y2="80%"></line>
+</svg>
+<!-- Central Main Node — 카드 목록(카드 탭) article과 동일 구조 -->
+<div class="relative z-20 p-4 md:p-5 max-w-md w-full mx-auto text-left transform hover:scale-[1.01] transition-transform duration-300 rounded-3xl shadow-sm border-l-4 bg-[#fff5f5] border-tertiary flex flex-col gap-2 min-w-0" id="mindmap-main-card">
+<div class="flex justify-between items-start gap-2 shrink-0">
+<span id="mindmap-main-category" class="bg-tertiary-fixed text-on-tertiary-fixed font-label text-[8px] px-2.5 py-0.5 rounded-full tracking-wider uppercase font-bold">disease</span>
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 cursor-pointer hover:text-primary transition-colors" data-icon="edit">edit</span>
+</div>
+<div class="shrink-0 min-w-0">
+<h2 class="font-body text-base md:text-lg font-bold text-on-surface leading-tight break-words">조기흥분증후군</h2>
+<p id="mindmap-main-subtitle" class="font-headline italic text-[11px] md:text-xs text-secondary opacity-80 mt-0.5 whitespace-pre-wrap break-words"></p>
+</div>
+<div id="mindmap-main-note" class="text-[13px] text-on-surface-variant leading-snug mt-1 rounded-2xl bg-white/55 border border-outline-variant/15 px-3 py-2 whitespace-pre-wrap break-words">—</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] leading-snug shrink-0">
+<div class="rounded-xl bg-tertiary/5 border border-tertiary/10 px-2 py-1.5">
+<span class="font-bold text-tertiary/90 uppercase text-[9px] tracking-wide">오답</span>
+<p id="mindmap-main-error" class="text-on-surface-variant whitespace-pre-wrap break-words mt-0.5">—</p>
+</div>
+<div class="rounded-xl bg-error/5 border border-error/10 px-2 py-1.5">
+<span class="font-bold text-error/80 uppercase text-[9px] tracking-wide">금기</span>
+<p id="mindmap-main-contra" class="text-error/90 whitespace-pre-wrap break-words mt-0.5">—</p>
+</div>
+</div>
+<p id="mindmap-main-entangle" class="text-[10px] text-outline leading-snug break-words border-t border-outline-variant/15 pt-1.5 mt-1 shrink-0" aria-hidden="true"></p>
+</div>
+<!-- Supporting Node: diagnosis (Top Left) — 스크립트에서 숨김(data-mindmap-decorative) -->
+<div data-mindmap-decorative="1" class="absolute top-[10%] left-[5%] z-10 w-64 p-6 bg-[#f8f7ff] shadow-lg rounded-3xl border-l-4 border-primary hover:shadow-xl transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label text-[9px] px-3 py-1 rounded-full tracking-wider font-bold uppercase">diagnosis</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="auto_fix_high">auto_fix_high</span>
+</div>
+<h3 class="font-body font-bold text-lg text-primary tracking-tight">12유도 심전도</h3>
+<p class="text-[13px] text-on-surface-variant mt-3 leading-relaxed">델타 파형(Delta wave) 및 짧은 PR 간격 확인</p>
+</div>
+<!-- Supporting Node: concept (Top Right) -->
+<div data-mindmap-decorative="1" class="absolute top-[5%] right-[12%] z-10 w-64 p-6 bg-[#f4faff] shadow-lg rounded-3xl border-l-4 border-outline hover:shadow-xl transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-surface-container-highest text-on-surface-variant font-label text-[9px] px-3 py-1 rounded-full tracking-wider font-bold uppercase">concept</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="hub">hub</span>
+</div>
+<h3 class="font-body font-bold text-lg text-on-surface tracking-tight">부회로</h3>
+<p class="font-headline italic text-sm text-on-surface-variant mt-1.5 opacity-80">(Accessory Pathway)</p>
+<p class="text-[13px] text-on-surface-variant mt-3 leading-relaxed">심방과 심실 사이의 비정상적인 전기적 통로</p>
+</div>
+<!-- Supporting Node: treatment (Bottom Left) -->
+<div data-mindmap-decorative="1" class="absolute bottom-[10%] left-[0%] z-10 w-72 p-6 bg-[#f6fff8] shadow-lg rounded-3xl border-l-4 border-secondary hover:shadow-xl transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-container text-on-secondary-container font-label text-[9px] px-3 py-1 rounded-full tracking-wider font-bold uppercase">treatment</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="medical_services">medical_services</span>
+</div>
+<h3 class="font-body font-bold text-lg text-secondary tracking-tight">전극도자 절제술</h3>
+<p class="font-headline italic text-sm text-on-surface-variant mt-1.5 opacity-80">(RFCA)</p>
+<div class="mt-5 flex items-center gap-3">
+<div class="h-2 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[95%]"></div>
+</div>
+<span class="text-[11px] font-bold text-secondary">95% Success</span>
+</div>
+</div>
+<!-- Supporting Node: concept (Bottom Right) -->
+<div data-mindmap-decorative="1" class="absolute bottom-[5%] right-[5%] z-10 w-68 p-6 bg-[#f0fffb] shadow-lg rounded-3xl border-l-4 border-secondary/60 hover:shadow-xl transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-container text-on-secondary-container font-label text-[9px] px-3 py-1 rounded-full tracking-wider font-bold uppercase">concept</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="pill">pill</span>
+</div>
+<h3 class="font-body font-bold text-lg text-secondary tracking-tight">베라파밀</h3>
+<p class="font-headline italic text-sm text-on-surface-variant mt-1.5 opacity-80">(Verapamil)</p>
+<p class="text-[12px] text-error mt-4 font-bold bg-error/5 p-3 rounded-2xl border border-error/10">※ 금기: 심방세동 동반 시 주의</p>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed left-0 right-0 z-[48] flex justify-center items-center gap-6 px-4 py-2 bg-[#f4faff]/95 dark:bg-[#001c31]/95 backdrop-blur-md border-t border-outline-variant/15 pointer-events-none hidden" id="mindmap-sat-pager" style="bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); display: none !important;">
+<button type="button" id="mindmap-sat-prev" class="pointer-events-auto w-11 h-11 rounded-full bg-white dark:bg-[#003358] border border-outline-variant/30 dark:border-[#004a7c] shadow-sm flex items-center justify-center text-primary dark:text-[#e1f3ff] hover:bg-surface-container-low active:scale-95 transition-all" aria-label="이전 연결 카드">
+<span class="material-symbols-outlined text-2xl">chevron_left</span>
+</button>
+<span id="mindmap-sat-page-label" class="text-[12px] font-bold text-on-surface dark:text-[#e1f3ff] tabular-nums min-w-[4rem] text-center">1 / 1</span>
+<button type="button" id="mindmap-sat-next" class="pointer-events-auto w-11 h-11 rounded-full bg-white dark:bg-[#003358] border border-outline-variant/30 dark:border-[#004a7c] shadow-sm flex items-center justify-center text-primary dark:text-[#e1f3ff] hover:bg-surface-container-low active:scale-95 transition-all" aria-label="다음 연결 카드">
+<span class="material-symbols-outlined text-2xl">chevron_right</span>
+</button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pt-3 bg-white/80 dark:bg-[#001c31]/80 backdrop-blur-xl shadow-[0px_-4px_16px_rgba(17,29,35,0.04)] border-t border-[#e9f6fd] dark:border-[#002a47]">
+<!-- Home -->
+<a class="flex items-center justify-center text-[#727780] dark:text-[#8e9199] p-3 hover:text-primary dark:hover:text-[#e1f3ff] transition-colors" href="#">
+<span class="material-symbols-outlined text-[1.75rem]" data-icon="home">home</span>
+</a>
+<!-- Edit Note -->
+<a class="flex items-center justify-center text-[#727780] dark:text-[#8e9199] p-3 hover:text-primary dark:hover:text-[#e1f3ff] transition-colors" href="#">
+<span class="material-symbols-outlined text-[1.75rem]" data-icon="edit_note">edit_note</span>
+</a>
+<!-- Layers -->
+<a class="flex items-center justify-center text-[#727780] dark:text-[#8e9199] p-3 hover:text-primary dark:hover:text-[#e1f3ff] transition-colors" href="#">
+<span class="material-symbols-outlined text-[1.75rem]" data-icon="layers">layers</span>
+</a>
+<!-- Hub (Mindmap Active) -->
+<a class="flex items-center justify-center bg-[#e9f6fd] dark:bg-[#003358] text-[#003358] dark:text-[#e1f3ff] rounded-2xl p-3 active:scale-90 transition-transform duration-200 shadow-sm" href="#">
+<span class="material-symbols-outlined text-[1.75rem]" data-icon="hub" style="font-variation-settings: 'FILL' 1;">hub</span>
+</a>
+<!-- Reference -->
+<a class="flex items-center justify-center text-[#727780] dark:text-slate-500 p-3 hover:text-primary dark:hover:text-[#e1f3ff] transition-colors" href="#" aria-label="Reference">
+<span class="material-symbols-outlined text-[1.75rem]" data-icon="menu_book">menu_book</span>
+</a>
+</nav>
+<script>
+(function () {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get("clearstate") === "1") {
+      localStorage.removeItem("canopyAppStateV1");
+      p.delete("clearstate");
+      var q = p.toString();
+      window.location.replace(window.location.pathname + (q ? "?" + q : "") + window.location.hash);
+    }
+  } catch (e) {}
+})();
+</script>
+<script src="https://unpkg.com/dexie@4.0.10/dist/dexie.min.js" crossorigin="anonymous"></script>
+<script src="../canopy-db.js?v=20250327b"></script>
+<script src="../clinical-demo-seed.js?v=20250327b"></script>
+<script src="../app-common.js?v=20250327b"></script>
+</body></html>

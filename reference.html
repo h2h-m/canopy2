@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ko" data-canopy-page="reference">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#2e7d32" />
+    <meta name="color-scheme" content="light" />
+    <meta name="application-name" content="Canopy" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Canopy" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
+    <link rel="stylesheet" href="./canopy-pwa.css" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#f4faff",
+              background: "#f4faff",
+              outline: "#727780",
+              "outline-variant": "#c1c7d0",
+              tertiary: "#690008",
+              "on-tertiary": "#ffffff",
+              "surface-container-low": "#e9f6fd",
+              "surface-container-high": "#ddeaf2",
+              primary: "#003358",
+              error: "#ba1a1a",
+              "on-surface-variant": "#42474f",
+            },
+            fontFamily: {
+              headline: ["Newsreader", "serif"],
+              body: ["Manrope", "sans-serif"],
+              label: ["Manrope", "sans-serif"],
+            },
+            borderRadius: { DEFAULT: "0.125rem", lg: "1rem", xl: "1.25rem", "2xl": "1.5rem", "3xl": "2.5rem", full: "9999px" },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+        display: inline-block;
+        line-height: 1;
+        vertical-align: middle;
+      }
+      body {
+        font-family: "Manrope", sans-serif;
+      }
+      details summary::-webkit-details-marker {
+        display: none;
+      }
+    </style>
+    <title>Canopy - Reference</title>
+  </head>
+  <body class="bg-surface text-on-surface min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed">
+    <!-- Top search bar -->
+    <header class="sticky top-0 z-50 bg-[#f4faff]/95 backdrop-blur-md border-b border-outline-variant/10">
+      <div class="px-6 pt-[env(safe-area-inset-top,0px)] pb-3">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[22px] text-primary/80">search</span>
+          <div class="flex-1">
+            <label for="reference-search" class="sr-only">Reference 검색</label>
+            <input
+              id="reference-search"
+              class="w-full bg-white rounded-2xl px-4 py-3 text-sm border border-outline-variant/20 focus:ring-2 focus:ring-primary/20 font-ko font-bold"
+              type="text"
+              placeholder="예: VMA, 루푸스, TSH, Anion Gap, STEMI..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="px-6 pb-[calc(8rem+env(safe-area-inset-bottom,0px))] pt-5">
+      <div class="max-w-4xl mx-auto space-y-4">
+        <details open data-ref-acc data-default-open="1" class="bg-white/80 border border-outline-variant/20 rounded-3xl shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between">
+            <span class="font-ko font-extrabold text-primary text-[15px]">1. 일반혈액 및 전해질</span>
+            <span class="text-outline">▼</span>
+          </summary>
+          <div class="px-5 pb-5">
+            <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+              <table class="min-w-[560px] w-full text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant">
+                    <th class="text-left px-4 py-3 font-bold">항목</th>
+                    <th class="text-left px-4 py-3 font-bold">정상 수치</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="px-4 py-2 font-bold">WBC</td><td class="px-4 py-2">4,000 ~ 10,000 <span class="font-bold">/uL</span></td></tr>
+                  <tr><td class="px-4 py-2 font-bold">Hb (남/여)</td><td class="px-4 py-2">13~18 / <strong>12~16</strong> g/dL</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">Platelet</td><td class="px-4 py-2"><strong>150,000 ~ 400,000</strong> /uL</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">Na / K / Cl</td><td class="px-4 py-2"><strong>135~145</strong> / <strong>3.5~5.0</strong> / <strong>95~105</strong> mEq/L</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">BUN / Cr</td><td class="px-4 py-2">10~26 / 0.7~1.4 mg/dL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details data-ref-acc class="bg-white/80 border border-outline-variant/20 rounded-3xl shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between">
+            <span class="font-ko font-extrabold text-primary text-[15px]">2. 간기능 LFT</span>
+            <span class="text-outline">▼</span>
+          </summary>
+          <div class="px-5 pb-5">
+            <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+              <table class="min-w-[560px] w-full text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant">
+                    <th class="text-left px-4 py-3 font-bold">항목</th>
+                    <th class="text-left px-4 py-3 font-bold">정상 수치</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="px-4 py-2 font-bold">AST / ALT</td><td class="px-4 py-2">&lt; <strong>40</strong> IU/L 이하</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">ALP</td><td class="px-4 py-2">40 ~ <strong>120</strong> IU/L</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">Total Bilirubin</td><td class="px-4 py-2">0.2 ~ 1.2 mg/dL</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details data-ref-acc data-default-open="0" class="bg-white/80 border border-outline-variant/20 rounded-3xl shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between">
+            <span class="font-ko font-extrabold text-primary text-[15px]">3. 자가면역항체</span>
+            <span class="text-outline">▼</span>
+          </summary>
+          <div class="px-5 pb-5">
+            <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+              <table class="min-w-[560px] w-full text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant">
+                    <th class="text-left px-4 py-3 font-bold">항체</th>
+                    <th class="text-left px-4 py-3 font-bold">판독</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="px-4 py-2 font-bold">Anti-dsDNA</td><td class="px-4 py-2"><strong>음성</strong> — SLE 확진, 특이도 우수, 신염/활성 반영</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">Anti-Sm</td><td class="px-4 py-2"><strong>음성</strong> — SLE 확진, 특이도 매우 높음</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">Anti-CCP</td><td class="px-4 py-2"><strong>음성</strong> — 류마티스 관절염 <strong>RA</strong> 확진, 특이도 90% 이상</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">Anti-Ro / La</td><td class="px-4 py-2"><strong>음성</strong> — 쇼그렌 증후군, 신생아 루푸스</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">Anti-Jo-1</td><td class="px-4 py-2"><strong>음성</strong> — 다발근육염, 피부근육염</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details data-ref-acc class="bg-white/80 border border-outline-variant/20 rounded-3xl shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between">
+            <span class="font-ko font-extrabold text-primary text-[15px]">4. 알레르기 질환 혈액검사</span>
+            <span class="text-outline">▼</span>
+          </summary>
+          <div class="px-5 pb-5">
+            <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+              <table class="min-w-[560px] w-full text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant">
+                    <th class="text-left px-4 py-3 font-bold">항목</th>
+                    <th class="text-left px-4 py-3 font-bold">정상/판독</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="px-4 py-2 font-bold">Total IgE</td><td class="px-4 py-2">&lt; <strong>100</strong> IU/mL (아토피/알레르기 소인 선별)</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">Specific IgE (MAST/CAP)</td><td class="px-4 py-2">Class <strong>0</strong> (집먼지진드기, 꽃가루 감작 확진)</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">Eosinophil count</td><td class="px-4 py-2">&lt; <strong>500</strong> /uL (500 이상: 호산구증가증)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details data-ref-acc class="bg-white/80 border border-outline-variant/20 rounded-3xl shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between">
+            <span class="font-ko font-extrabold text-primary text-[15px]">5. 갑상선 기능 검사(TFT) 판독</span>
+            <span class="text-outline">▼</span>
+          </summary>
+          <div class="px-5 pb-5">
+            <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+              <table class="min-w-[560px] w-full text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant">
+                    <th class="text-left px-4 py-3 font-bold">상황</th>
+                    <th class="text-left px-4 py-3 font-bold">패턴</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="px-4 py-2 font-bold">원발성 갑상선항진증</td><td class="px-4 py-2">TSH <strong>↓</strong>, Free T4 <strong>↑</strong>, T3 <strong>↑</strong> (그레이브스 병 의심)</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">무증상 갑상선항진증</td><td class="px-4 py-2">TSH <strong>↓</strong>, Free T4/T3 <strong>정상</strong> (추적 관찰)</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">T3 갑상선중독증</td><td class="px-4 py-2">TSH <strong>↓</strong>, Free T4 <strong>정상</strong>, T3 <strong>↑</strong></td></tr>
+                  <tr><td class="px-4 py-2 font-bold">원발성 갑상선저하증</td><td class="px-4 py-2">TSH <strong>↑</strong>, Free T4 <strong>↓</strong> (하시모토 갑상선염 의심)</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">무증상 갑상선저하증</td><td class="px-4 py-2">TSH <strong>↑</strong>, Free T4/T3 <strong>정상</strong> (TSH &gt; <strong>10</strong>이면 보충 시작)</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">중추성 갑상선저하증</td><td class="px-4 py-2">TSH <strong>정상/↓</strong>, Free T4 <strong>↓</strong> (뇌하수체 병변 의심)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details data-ref-acc class="bg-white/80 border border-outline-variant/20 rounded-3xl shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between">
+            <span class="font-ko font-extrabold text-primary text-[15px]">6. 산/염기 평형(ABGA) 및 보상 작용</span>
+            <span class="text-outline">▼</span>
+          </summary>
+          <div class="px-5 pb-5 space-y-4">
+            <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+              <table class="min-w-[560px] w-full text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant">
+                    <th class="text-left px-4 py-3 font-bold">유형</th>
+                    <th class="text-left px-4 py-3 font-bold">소견</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="px-4 py-2 font-bold">대사성 산증</td><td class="px-4 py-2">pH <strong>↓</strong>, HCO3 <strong>↓</strong>, PaCO2 <strong>↓</strong>.<br/><span class="text-[12px] text-outline">Winter's formula: PaCO2 = (1.5 x HCO3-) + 8 ± 2</span></td></tr>
+                  <tr><td class="px-4 py-2 font-bold">대사성 알칼리증</td><td class="px-4 py-2">pH <strong>↑</strong>, HCO3 <strong>↑</strong>, PaCO2 <strong>↑</strong>.<br/><span class="text-[12px] text-outline">증가한 PaCO2 = 0.7 x 증가한 HCO3-</span></td></tr>
+                  <tr><td class="px-4 py-2 font-bold">호흡성 산증</td><td class="px-4 py-2">pH <strong>↓</strong>, PaCO2 <strong>↑</strong>, HCO3 <strong>↑</strong>.<br/><span class="text-[12px] text-outline">PaCO2 10 증가 시 HCO3- 1 증가</span></td></tr>
+                  <tr><td class="px-4 py-2 font-bold">호흡성 알칼리증</td><td class="px-4 py-2">pH <strong>↑</strong>, PaCO2 <strong>↓</strong>, HCO3 <strong>↓</strong>.<br/><span class="text-[12px] text-outline">PaCO2 10 감소 시 HCO3- 2 감소</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details data-ref-acc class="bg-white/80 border border-outline-variant/20 rounded-3xl shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between">
+            <span class="font-ko font-extrabold text-primary text-[15px]">7. 음이온 간극(Anion Gap)</span>
+            <span class="text-outline">▼</span>
+          </summary>
+          <div class="px-5 pb-5">
+            <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+              <table class="min-w-[560px] w-full text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant">
+                    <th class="text-left px-4 py-3 font-bold">항목</th>
+                    <th class="text-left px-4 py-3 font-bold">정상/활용</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="px-4 py-2 font-bold">Anion Gap</td><td class="px-4 py-2">Na - (Cl + HCO3-). 정상치 <strong>8~12</strong></td></tr>
+                  <tr><td class="px-4 py-2 font-bold">High AG</td><td class="px-4 py-2">대사성 산증 감별 (<strong>MUDPILES</strong>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details data-ref-acc class="bg-white/80 border border-outline-variant/20 rounded-3xl shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between">
+            <span class="font-ko font-extrabold text-primary text-[15px]">8. 세균 형태별 분류 및 타겟 항생제</span>
+            <span class="text-outline">▼</span>
+          </summary>
+          <div class="px-5 pb-5">
+            <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+              <table class="min-w-[560px] w-full text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant">
+                    <th class="text-left px-4 py-3 font-bold">분류</th>
+                    <th class="text-left px-4 py-3 font-bold">균</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="px-4 py-2 font-bold">그람양성 알균</td>
+                    <td class="px-4 py-2">포도알균, 사슬알균</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                      타겟: <strong>1세대 Cepha</strong>, <strong>Penicillin</strong>, <strong>Vancomycin</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2 font-bold">그람양성 막대균</td>
+                    <td class="px-4 py-2">Listeria, Bacillus, Clostridium</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                      타겟: <strong>Ampicillin</strong>, <strong>Metronidazole</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2 font-bold">그람음성 알균</td>
+                    <td class="px-4 py-2">Neisseria, Moraxella</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                      타겟: <strong>3세대 Cepha</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2 font-bold">그람음성 막대균</td>
+                    <td class="px-4 py-2">E. coli, Pseudomonas, Klebsiella</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                      타겟: <strong>3/4세대 Cepha</strong>, <strong>Piperacillin/Tazobactam</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2 font-bold">비전형균</td>
+                    <td class="px-4 py-2">Mycoplasma, Chlamydia, Legionella</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                      타겟: <strong>Macrolide</strong>, 호흡기 <strong>Quinolone</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details data-ref-acc class="bg-white/80 border border-outline-variant/20 rounded-3xl shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between">
+            <span class="font-ko font-extrabold text-primary text-[15px]">9. 부정맥 심전도(ECG) 진단 기준</span>
+            <span class="text-outline">▼</span>
+          </summary>
+          <div class="px-5 pb-5">
+            <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+              <table class="min-w-[560px] w-full text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant">
+                    <th class="text-left px-4 py-3 font-bold">질환</th>
+                    <th class="text-left px-4 py-3 font-bold">ECG 소견</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="px-4 py-2 font-bold">급성 심근경색(STEMI)</td><td class="px-4 py-2"><strong>2개 이상 인접 유도</strong> ST분절 상승.<br/>Reciprocal change 동반 시 확진.</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">심방세동(A.fib)</td><td class="px-4 py-2">P파 소실, 불규칙한 R-R 간격, f wave 관찰.</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">심방조동(A.flutter)</td><td class="px-4 py-2">규칙적인 톱니바퀴 P파, 2:1 또는 3:1 방실 전도.</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">PSVT</td><td class="px-4 py-2">좁은 QRS파(<strong>&lt; 0.12초</strong>), 분당 150~250회 규칙적 빈맥.</td></tr>
+                  <tr><td class="px-4 py-2 font-bold">조기흥분증후군(WPW)</td><td class="px-4 py-2">짧은 PR 간격(<strong>&lt; 0.12초</strong>), 델타파(Delta wave).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details data-ref-acc class="bg-white/80 border border-outline-variant/20 rounded-3xl shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between">
+            <span class="font-ko font-extrabold text-primary text-[15px]">10. 진료과별 특수 진단 마커(Pathognomonic Markers)</span>
+            <span class="text-outline">▼</span>
+          </summary>
+          <div class="px-5 pb-5 space-y-6">
+            <div>
+              <h3 class="font-ko font-extrabold text-on-surface text-[14px] mb-3">소화기 및 내분비 내과</h3>
+              <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+                <table class="min-w-[560px] w-full text-sm">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant">
+                      <th class="text-left px-4 py-3 font-bold">마커</th>
+                      <th class="text-left px-4 py-3 font-bold">의미</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="px-4 py-2 font-bold">대변 Calprotectin</td><td class="px-4 py-2">염증성 장질환(<strong>IBD</strong>) vs 과민성 장증후군(<strong>IBS</strong>) 감별</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">대변 Elastase-1</td><td class="px-4 py-2">만성 췌장염</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">SAAG &gt; 1.1 g/dL</td><td class="px-4 py-2">문맥압 항진증에 의한 복수</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">AMA</td><td class="px-4 py-2">항미토콘드리아 항체 — 원발성 담즙성 담관염(<strong>PBC</strong>) 확진</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">ASMA</td><td class="px-4 py-2">항평활근 항체 — 자가면역성 간염(<strong>AIH</strong>) 선별</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">24시간 소변 Metanephrine</td><td class="px-4 py-2">갈색세포종 확진</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">ARR &gt; 20</td><td class="px-4 py-2">원발성 알도스테론증 선별</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">혈청 C-peptide</td><td class="px-4 py-2">제1형/제2형 당뇨 감별 및 인슐린종 진단</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">혈청 Calcitonin</td><td class="px-4 py-2">갑상선 수질암</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-ko font-extrabold text-on-surface text-[14px] mb-3">류마티스 및 신장 내과</h3>
+              <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+                <table class="min-w-[560px] w-full text-sm">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant">
+                      <th class="text-left px-4 py-3 font-bold">마커</th>
+                      <th class="text-left px-4 py-3 font-bold">의미</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="px-4 py-2 font-bold">Anti-dsDNA / Anti-Sm</td><td class="px-4 py-2">전신홍반루푸스(<strong>SLE</strong>) 확진</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">Anti-Scl-70</td><td class="px-4 py-2">미만성 전신경화증</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">Anti-Centromere Ab</td><td class="px-4 py-2">제한성 전신경화증(<strong>CREST</strong>)</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">Anti-Jo-1 Ab</td><td class="px-4 py-2">다발근육염 / 피부근육염</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">c-ANCA(PR3-ANCA)</td><td class="px-4 py-2">육아종성 다발혈관염(<strong>GPA</strong>)</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">p-ANCA(MPO-ANCA)</td><td class="px-4 py-2">현미경적 다발혈관염(<strong>MPA</strong>)</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">Anti-GBM Ab</td><td class="px-4 py-2">굿파스처 증후군</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">PLA2R Ab</td><td class="px-4 py-2">일차성 막성 신병증</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-ko font-extrabold text-on-surface text-[14px] mb-3">혈액 및 종양 내과</h3>
+              <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+                <table class="min-w-[560px] w-full text-sm">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant">
+                      <th class="text-left px-4 py-3 font-bold">마커</th>
+                      <th class="text-left px-4 py-3 font-bold">의미</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="px-4 py-2 font-bold">ADAMTS13 활성도 &lt; 10%</td><td class="px-4 py-2">혈전성 혈소판감소성 자색반병(<strong>TTP</strong>)</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">혈청 MMA</td><td class="px-4 py-2">비타민 B12 결핍성 빈혈</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">JAK2 V617F 돌연변이</td><td class="px-4 py-2">진성적혈구증가증, 본태성혈소판증가증</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">BCR-ABL1 유전자</td><td class="px-4 py-2">만성 골수성 백혈병(<strong>CML</strong>)</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">CD55 / CD59 결손</td><td class="px-4 py-2">발작성 야간 혈색소뇨증(<strong>PNH</strong>)</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">M-spike / Bence-Jones 단백</td><td class="px-4 py-2">다발골수종</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-ko font-extrabold text-on-surface text-[14px] mb-3">신경 및 호흡기, 감염 내과</h3>
+              <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+                <table class="min-w-[560px] w-full text-sm">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant">
+                      <th class="text-left px-4 py-3 font-bold">마커</th>
+                      <th class="text-left px-4 py-3 font-bold">의미</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="px-4 py-2 font-bold">항아세틸콜린수용체 항체</td><td class="px-4 py-2">중증근무력증(<strong>MG</strong>)</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">항전압작용칼슘채널 항체</td><td class="px-4 py-2">람베르트-이튼 증후군</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">CSF Oligoclonal band</td><td class="px-4 py-2">다발성 경화증(<strong>MS</strong>)</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">항아쿠아포린-4 항체</td><td class="px-4 py-2">시신경척수염(<strong>NMO</strong>)</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">CSF 14-3-3 단백</td><td class="px-4 py-2">크로이츠펠트-야콥병(<strong>CJD</strong>)</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">혈청 ACE</td><td class="px-4 py-2">사르코이드증</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">흉수 ADA &gt; 40</td><td class="px-4 py-2">결핵성 흉막염</td></tr>
+                    <tr><td class="px-4 py-2 font-bold">혈청 Galactomannan</td><td class="px-4 py-2">침습성 아스페르길루스증</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details data-ref-acc class="bg-white/80 border border-outline-variant/20 rounded-3xl shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-4 flex items-center justify-between">
+            <span class="font-ko font-extrabold text-primary text-[15px]">11. B. C형 간염의 마커와 치료제</span>
+            <span class="text-outline">▼</span>
+          </summary>
+          <div class="px-5 pb-5 space-y-6">
+            <div>
+              <h3 class="font-ko font-extrabold text-on-surface text-[14px] mb-3">1) B형 간염 핵심 마커의 임상적 의미</h3>
+              <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+                <table class="min-w-[560px] w-full text-sm">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant">
+                      <th class="text-left px-4 py-3 font-bold">검사 마커</th>
+                      <th class="text-left px-4 py-3 font-bold">임상적 의미</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="px-4 py-2 font-bold"><strong>HBsAg</strong> (표면 항원)</td>
+                      <td class="px-4 py-2">현재 감염 상태</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        급성/만성 불문, <strong>체내에 바이러스 존재</strong>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="px-4 py-2 font-bold"><strong>Anti-HBs</strong> (표면 항체)</td>
+                      <td class="px-4 py-2">면역력 획득 (방어 항체)</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        예방접종 또는 감염 후 자연 회복 시 <strong>양성</strong>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="px-4 py-2 font-bold"><strong>Anti-HBc</strong> (핵심 항체)</td>
+                      <td class="px-4 py-2">실제 바이러스 노출력</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        <strong>백신 접종으로는 절대 생성되지 않음</strong> (감염 경험의 확실한 증거)
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="px-4 py-2 font-bold">↳ <strong>IgM</strong> Anti-HBc</td>
+                      <td class="px-4 py-2">급성 감염 (최근 감염)</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        6개월 이내 감염 또는 창문기(Window phase) 진단 마커
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="px-4 py-2 font-bold">↳ <strong>IgG</strong> Anti-HBc</td>
+                      <td class="px-4 py-2">과거 감염 또는 만성 감염</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        6개월 이상 경과한 과거 또는 현재의 감염 상태
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="px-4 py-2 font-bold"><strong>HBeAg</strong> (e 항원)</td>
+                      <td class="px-4 py-2">바이러스 활발한 증식</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        양성 시 타인에게 <strong>전염력이 매우 높음</strong> (증식기)
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="px-4 py-2 font-bold"><strong>Anti-HBe</strong> (e 항체)</td>
+                      <td class="px-4 py-2">바이러스 증식 억제</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        양성 시 전염력 감소 (비증식기 진입)
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="px-4 py-2 font-bold"><strong>HBV DNA</strong></td>
+                      <td class="px-4 py-2">혈중 바이러스 농도(정량)</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        항바이러스제 치료 개시 기준 및 반응 평가의 <strong>절대 지표</strong>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-ko font-extrabold text-on-surface text-[14px] mb-3">2) B형 간염 감염 상태 판독표 (국시 족보)</h3>
+              <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+                <table class="min-w-[560px] w-full text-sm">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant">
+                      <th class="text-left px-4 py-3 font-bold">임상 상태</th>
+                      <th class="text-left px-4 py-3 font-bold">HBsAg (현재 감염)</th>
+                      <th class="text-left px-4 py-3 font-bold">Anti-HBs (방어 면역)</th>
+                      <th class="text-left px-4 py-3 font-bold">Anti-HBc (실제 감염력)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="px-4 py-2 font-bold">예방접종 완료자 (정상 면역)</td>
+                      <td class="px-4 py-2">음성 (-)</td>
+                      <td class="px-4 py-2"><strong>양성 (+)</strong></td>
+                      <td class="px-4 py-2">음성 (-)</td>
+                    </tr>
+                    <tr>
+                      <td colspan="4" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        백신만 맞았으므로 <strong>Anti-HBc가 음성</strong>인 것이 핵심 감별점
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 font-bold">과거 감염 후 자연 완치 (자연 면역)</td>
+                      <td class="px-4 py-2">음성 (-)</td>
+                      <td class="px-4 py-2"><strong>양성 (+)</strong></td>
+                      <td class="px-4 py-2"><strong>IgG 양성 (+)</strong></td>
+                    </tr>
+                    <tr>
+                      <td colspan="4" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        실제 감염 후 회복됨. 표면 항체(Anti-HBs)와 노출 흔적(Anti-HBc) 모두 존재
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 font-bold">급성 B형 간염</td>
+                      <td class="px-4 py-2"><strong>양성 (+)</strong></td>
+                      <td class="px-4 py-2">음성 (-)</td>
+                      <td class="px-4 py-2"><strong>IgM 양성 (+)</strong></td>
+                    </tr>
+                    <tr>
+                      <td colspan="4" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        최근 감염 발생. <strong>IgM Anti-HBc 양성</strong>이 특징
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 font-bold">만성 B형 간염</td>
+                      <td class="px-4 py-2"><strong>양성 (+)</strong><br/><span class="font-ko text-[12px] text-on-surface-variant">( &gt; 6개월 )</span></td>
+                      <td class="px-4 py-2">음성 (-)</td>
+                      <td class="px-4 py-2"><strong>IgG 양성 (+)</strong></td>
+                    </tr>
+                    <tr>
+                      <td colspan="4" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        6개월 이상 HBsAg 지속. <strong>HBeAg 유무</strong>로 증식기/비증식기 구분하여 치료 결정
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 font-bold">창문기 (Window phase)</td>
+                      <td class="px-4 py-2">음성 (-)</td>
+                      <td class="px-4 py-2">음성 (-)</td>
+                      <td class="px-4 py-2"><strong>IgM 양성 (+)</strong></td>
+                    </tr>
+                    <tr>
+                      <td colspan="4" class="px-4 py-2 text-[12.5px] text-on-surface-variant">
+                        HBsAg 소실 후 Anti-HBs 생성 전의 공백기. <strong>오직 IgM Anti-HBc만 양성</strong>으로 나타남
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-ko font-extrabold text-on-surface text-[14px] mb-3">3) C형 간염(HCV) 핵심 진단 마커</h3>
+              <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+                <table class="min-w-[560px] w-full text-sm">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant">
+                      <th class="text-left px-4 py-3 font-bold">검사 마커</th>
+                      <th class="text-left px-4 py-3 font-bold">임상적 의미 및 판독 포인트</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="px-4 py-2 font-bold"><strong>Anti-HCV</strong> (HCV 항체)</td>
+                      <td class="px-4 py-2"><strong>선별 검사.</strong> 양성 시 '현재 감염' 또는 '과거 감염 후 자연 회복'을 의미함. <strong>(방어 면역력이 아님!)</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 font-bold"><strong>HCV RNA</strong> (정량)</td>
+                      <td class="px-4 py-2"><strong>확진 및 치료 모니터링 검사.</strong> Anti-HCV 양성 환자에서 <strong>HCV RNA가 양성이어야만 현재 감염(치료 대상)</strong>으로 확진</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 font-bold"><strong>HCV Genotype</strong> (유전자형)</td>
+                      <td class="px-4 py-2">1~6형 분류. 과거에는 유전자형 따라 약이 달랐지만, 최근은 <strong>범유전자형(Pan-genotypic) 약제</strong>가 표준</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-ko font-extrabold text-on-surface text-[14px] mb-3">4) B형 / C형 간염 핵심 치료제</h3>
+              <div class="overflow-x-auto rounded-2xl border border-outline-variant/20 bg-white/60">
+                <table class="min-w-[560px] w-full text-sm">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant">
+                      <th class="text-left px-4 py-3 font-bold">분류</th>
+                      <th class="text-left px-4 py-3 font-bold">핵심 약제 (성분명 및 특징)</th>
+                      <th class="text-left px-4 py-3 font-bold">치료 목표 및 임상 포인트</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="px-4 py-2 font-bold"><strong>B형 간염 치료제</strong><br/><span class="font-ko text-[12px] text-on-surface-variant">(경구용 항바이러스제)</span></td>
+                      <td class="px-4 py-2">
+                        <strong>Entecavir</strong> (엔테카비르)<br/>
+                        <strong>Tenofovir</strong> (테노포비르: TDF/TAF)
+                      </td>
+                      <td class="px-4 py-2">
+                        <strong>목표: HBV DNA 증식 억제</strong> (완치 개념 아님)<br/><br/>
+                        <span class="text-[12px] text-outline">임상 팁:</span> 내성이 적어 1차 약제로 사용. <strong>평생 복용</strong> 원칙이며, 임의 중단 시 급성 악화 위험. (TAF가 TDF보다 신장/골밀도 부작용이 적음)
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 font-bold"><strong>C형 간염 치료제</strong><br/><span class="font-ko text-[12px] text-on-surface-variant">(DAA: 직접작용항바이러스제)</span></td>
+                      <td class="px-4 py-2">
+                        <strong>Glecaprevir/Pibrentasvir</strong> (마비렛)<br/>
+                        <strong>Sofosbuvir/Velpatasvir</strong> (엡클루사)
+                      </td>
+                      <td class="px-4 py-2">
+                        <strong>목표: 완치 (SVR, 지속바이러스반응 달성)</strong><br/><br/>
+                        <span class="text-[12px] text-outline">임상 팁:</span> 과거 인터페론과 달리 부작용 거의 없음. 보통 <strong>8~12주 경구 복용만으로 95% 이상 완치</strong>. (범유전자형 약제)
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </main>
+
+    <!-- Bottom nav (same style as existing pages + Book icon) -->
+    <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0px_-4px_16px_rgba(17,29,35,0.04)] border-t border-[#e9f6fd] dark:border-slate-800">
+      <a class="flex items-center justify-center text-[#727780] dark:text-slate-500 p-3 hover:text-[#003358] dark:hover:text-blue-300" href="#">
+        <span class="material-symbols-outlined text-2xl">home</span>
+      </a>
+      <a class="flex items-center justify-center text-[#727780] dark:text-slate-500 p-3 hover:text-[#003358] dark:hover:text-blue-300" href="#">
+        <span class="material-symbols-outlined text-2xl">edit_note</span>
+      </a>
+      <a class="flex items-center justify-center text-[#727780] dark:text-slate-500 p-3 hover:text-[#003358] dark:hover:text-blue-300" href="#">
+        <span class="material-symbols-outlined text-2xl">layers</span>
+      </a>
+      <a class="flex items-center justify-center text-[#727780] dark:text-slate-500 p-3 hover:text-[#003358] dark:hover:text-blue-300" href="#">
+        <span class="material-symbols-outlined text-2xl">hub</span>
+      </a>
+      <a class="flex items-center justify-center text-[#727780] dark:text-slate-500 p-3 hover:text-[#003358] dark:hover:text-blue-300" href="#" aria-label="Reference">
+        <span class="material-symbols-outlined text-2xl">menu_book</span>
+      </a>
+    </nav>
+
+    <script>
+      (function () {
+        const input = document.getElementById("reference-search");
+        if (!input) return;
+
+        const detailsList = Array.from(document.querySelectorAll("details[data-ref-acc]"));
+
+        const setAllVisible = (root, visible) => {
+          root.querySelectorAll("tr, li").forEach((el) => {
+            el.hidden = !visible;
+          });
+        };
+
+        const run = () => {
+          const q = (input.value || "").trim().toLowerCase();
+          if (!q) {
+            detailsList.forEach((d) => {
+              d.open = d.dataset.defaultOpen === "1";
+              setAllVisible(d, true);
+            });
+            return;
+          }
+
+          detailsList.forEach((d) => {
+            let matched = false;
+            const items = d.querySelectorAll("tr, li");
+            items.forEach((el) => {
+              const text = (el.textContent || "").toLowerCase();
+              const ok = text.includes(q);
+              el.hidden = !ok;
+              if (ok) matched = true;
+            });
+            d.open = matched;
+          });
+        };
+
+        input.addEventListener("input", () => {
+          window.requestAnimationFrame(run);
+        });
+      })();
+    </script>
+
+    <script src="https://unpkg.com/dexie@4.0.10/dist/dexie.min.js" crossorigin="anonymous"></script>
+    <script src="./canopy-db.js?v=20250327b"></script>
+    <script src="./app-common.js?v=20250327b"></script>
+  </body>
+</html>
+
