@@ -1275,9 +1275,9 @@
       modal.remove();
       navigateTo("editUnified");
     });
-    modal.querySelector("#goto-mindmap-btn")?.addEventListener("click", () => {
+    modal.querySelector("#goto-mindmap-btn")?.addEventListener("click", async () => {
       state.selectedCardId = card.id;
-      void saveState(state);
+      await saveState(state);
       modal.remove();
       navigateTo("mindmap");
     });
