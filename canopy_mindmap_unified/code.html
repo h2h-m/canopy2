@@ -103,7 +103,7 @@
             flex-shrink: 0;
         }
         body {
-            min-height: max(884px, 100dvh);
+            min-height: 100dvh;
         }
         /* Unified typography for Korean - Rounded feeling */
         :lang(ko) {
@@ -111,15 +111,15 @@
         }
     </style>
 </head>
-<body class="bg-background font-body text-on-background antialiased overflow-hidden h-screen flex flex-col">
+<body class="bg-background font-body text-on-background antialiased overflow-x-hidden min-h-screen flex flex-col">
 <!-- TopAppBar -->
-<header class="w-full top-0 left-0 sticky flex items-center justify-between px-6 h-16 bg-[#e9f6fd] dark:bg-[#002a47] z-50">
+<header class="w-full top-0 left-0 sticky relative flex items-center justify-between px-6 h-16 bg-[#e9f6fd] dark:bg-[#002a47] z-50">
 <div class="flex items-center gap-4">
 <button class="text-[#003358] dark:text-[#e1f3ff] hover:bg-[#e9f6fd] dark:hover:bg-[#002a47] transition-colors active:scale-95 duration-150 p-2 rounded-lg">
 <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
 </button>
-<h1 class="font-headline text-[1.65rem] lowercase tracking-tight text-[#003358] dark:text-[#e1f3ff]">canopy mindmap</h1>
 </div>
+<h1 class="absolute left-1/2 -translate-x-1/2 font-serif text-[26px] lowercase tracking-tighter text-[#003358] dark:text-blue-300 text-center">mindmap</h1>
 </header>
 <!-- Workspace / Mind Map Canvas -->
 <main class="flex-1 flex flex-col min-h-0 overflow-hidden">

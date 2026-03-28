@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Canopy">
-  <!-- Canopy: ??? ?? ???? (??·??·???, maskable ?? ??) -->
+  <!-- Canopy: ??? ?? ???? (??ï¿½??ï¿½???, maskable ?? ??) -->
   <rect width="512" height="512" rx="96" fill="#e8f5e9"/>
   <!-- ?? -->
   <path d="M256 398c-36 0-68 12-88 28" stroke="#66bb6a" stroke-width="14" fill="none" stroke-linecap="round"/>

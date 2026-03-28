@@ -419,6 +419,7 @@
       activeEditCardId: "card-wpw",
       cardFilterText: "",
       cardFilterCategory: "all",
+      cardFilterSpecialty: "all",
       mindmapNodePositions: {},
       homeOpenCardId: "",
       mindmapNeighborCategory: "all",
@@ -689,11 +690,11 @@
       const editPencil = document.querySelector('main .z-20 span[data-icon="edit"]');
       if (editPencil) {
         editPencil.style.cursor = "pointer";
-        editPencil.addEventListener("click", (event) => {
+        editPencil.addEventListener("click", async (event) => {
           event.preventDefault();
           event.stopPropagation();
           applyCardToEditState(getSelectedCard());
-          void saveState(state);
+          await saveState(state);
           navigateTo("editUnified");
         });
       }
@@ -1269,9 +1270,9 @@
     modal.querySelector("#export-single-btn")?.addEventListener("click", () => {
       downloadCardsTxt([card], `${safeFileName(card.title)}.txt`);
     });
-    modal.querySelector("#goto-edit-btn")?.addEventListener("click", () => {
+    modal.querySelector("#goto-edit-btn")?.addEventListener("click", async () => {
       applyCardToEditState(card);
-      void saveState(state);
+      await saveState(state);
       modal.remove();
       navigateTo("editUnified");
     });
@@ -1677,24 +1678,40 @@
     ensureCardToolbar();
 
     const allCards = Array.isArray(state.cards) && state.cards.length ? state.cards : [makeMainCardFromState()];
+    const qRaw = (state.cardFilterText || "").trim();
+    const q = qRaw.toLowerCase();
     const filtered = allCards.filter((card) => {
       const textOk =
-        !state.cardFilterText ||
-        `${card.title} ${card.note} ${card.subtitle}`.toLowerCase().includes(state.cardFilterText.toLowerCase());
+        !qRaw ||
+        `${card.title} ${card.note} ${card.subtitle}`.toLowerCase().includes(q);
       const categoryOk =
         state.cardFilterCategory === "all" || (card.category || "").toLowerCase() === state.cardFilterCategory;
-      return textOk && categoryOk;
+      const specialtyOk =
+        state.cardFilterSpecialty === "all" ||
+        getCardSpecialtiesList(card).includes(state.cardFilterSpecialty);
+      return textOk && categoryOk && specialtyOk;
+    });
+    const sortedFiltered = [...filtered].sort((a, b) => {
+      if (qRaw.length > 0) {
+        const aTitle = (a.title || "").toLowerCase().includes(q) ? 0 : 1;
+        const bTitle = (b.title || "").toLowerCase().includes(q) ? 0 : 1;
+        if (aTitle !== bTitle) return aTitle - bTitle;
+      }
+      const ca = neighborCategoryOrder(a.category);
+      const cb = neighborCategoryOrder(b.category);
+      if (ca !== cb) return ca - cb;
+      return (a.title || "").localeCompare(b.title || "", "ko");
     });
 
     sectionsHost.innerHTML = "";
 
     const featuredSpecs = CARD_PAGE_SPECIALTIES.filter((s) => s.featured);
     const restSpecs = CARD_PAGE_SPECIALTIES.filter((s) => !s.featured);
-    featuredSpecs.forEach((spec) => sectionsHost.appendChild(buildSpecialtySection(spec, filtered, true)));
+    featuredSpecs.forEach((spec) => sectionsHost.appendChild(buildSpecialtySection(spec, sortedFiltered, true)));
 
     const gridWrap = document.createElement("section");
     gridWrap.className = "grid grid-cols-1 md:grid-cols-2 gap-10";
-    restSpecs.forEach((spec) => gridWrap.appendChild(buildSpecialtySection(spec, filtered, false)));
+    restSpecs.forEach((spec) => gridWrap.appendChild(buildSpecialtySection(spec, sortedFiltered, false)));
     sectionsHost.appendChild(gridWrap);
 
     bindCardClickToMindmap();
@@ -1707,6 +1724,10 @@
     bar.className = "mb-2 flex flex-col md:flex-row gap-3";
     bar.innerHTML = `
       <input id="card-search-input" class="flex-1 bg-white rounded-2xl px-4 py-3 text-sm border border-outline-variant/20 focus:ring-2 focus:ring-primary/20" placeholder="카드 검색"/>
+      <select id="card-specialty-filter" class="bg-white rounded-2xl px-4 py-3 text-sm border border-outline-variant/20 focus:ring-2 focus:ring-primary/20">
+        <option value="all">전체 과</option>
+        ${CARD_PAGE_SPECIALTIES.map((s) => `<option value="${escapeHtml(s.en)}">${escapeHtml(s.ko)}</option>`).join("")}
+      </select>
       <select id="card-category-filter" class="bg-white rounded-2xl px-4 py-3 text-sm border border-outline-variant/20 focus:ring-2 focus:ring-primary/20">
         <option value="all">전체 카테고리</option>
         <option value="concept">concept</option>
@@ -1717,6 +1738,7 @@
     `;
     slot.appendChild(bar);
     const search = bar.querySelector("#card-search-input");
+    const specialty = bar.querySelector("#card-specialty-filter");
     const category = bar.querySelector("#card-category-filter");
     if (search) {
       search.value = state.cardFilterText || "";
@@ -1730,6 +1752,20 @@
       category.value = state.cardFilterCategory || "all";
       category.addEventListener("change", (e) => {
         state.cardFilterCategory = e.target.value;
+        void saveState(state);
+        renderDynamicCardList();
+      });
+    }
+    if (specialty) {
+      const cur =
+        state.cardFilterSpecialty && state.cardFilterSpecialty !== "all"
+          ? resolveSpecialtyForStorage(state.cardFilterSpecialty)
+          : "all";
+      specialty.value = cur;
+      state.cardFilterSpecialty = cur;
+      specialty.addEventListener("change", (e) => {
+        const v = String(e.target.value || "all");
+        state.cardFilterSpecialty = v === "all" ? "all" : resolveSpecialtyForStorage(v);
         void saveState(state);
         renderDynamicCardList();
       });
@@ -1925,58 +1961,25 @@
     return out;
   }
 
-  /**
-   * 관계 type → 사분면(시계방향, 0°=메인 기준 상단).
-   * 가 상단 / 나 우측 / 다 하단 / 라 좌측. 미매칭·연관은 상단.
-   */
-  function mindmapRelationTypeQuadrant(type) {
-    const t = String(type || "").trim();
-    if (/감별|금기|differential|contraindication/i.test(t)) return "left";
-    if (
-      (/진단|검사|diagnosis/i.test(t) && !/감별/i.test(t)) ||
-      /\bexam\b|screening|imaging|\blab\b/i.test(t)
-    )
-      return "right";
-    if (/치료|처치|treatment|therapy|medication|surgery|procedure/i.test(t)) return "bottom";
-    if (/원인|증상|cause|symptom|etiology/i.test(t)) return "top";
-    return "top";
-  }
-
-  function mindmapSectorThetaDeg(quadrant, nInSector, indexInSector) {
-    const span = 90;
-    const t = (indexInSector + 0.5) / Math.max(nInSector, 1);
-    if (quadrant === "top") {
-      const delta = -45 + span * t;
-      return delta < 0 ? 360 + delta : delta;
-    }
-    if (quadrant === "right") return 45 + span * t;
-    if (quadrant === "bottom") return 135 + span * t;
-    return 225 + span * t;
-  }
-
   function computeMindmapQuadrantPercentPositions(slice, centerX, centerY) {
-    const m = slice.length;
-    const baseRadius = Math.min(46, Math.max(28, 20 + m * 2.8));
-    const quadrantOrder = ["top", "right", "bottom", "left"];
-    const buckets = { top: [], right: [], bottom: [], left: [] };
-    slice.forEach((item, idx) => {
-      buckets[mindmapRelationTypeQuadrant(item.type)].push(idx);
-    });
-    const out = new Array(m);
-    quadrantOrder.forEach((q) => {
-      const idxs = buckets[q];
-      const n = idxs.length;
-      if (!n) return;
-      for (let i = 0; i < n; i++) {
-        const thetaUser = mindmapSectorThetaDeg(q, n, i);
-        let r = baseRadius;
-        if (n > 4) r = i % 2 === 0 ? baseRadius * 0.86 : baseRadius * 1.1;
-        const angle = (thetaUser * Math.PI) / 180 - Math.PI / 2;
-        const x = centerX + r * Math.cos(angle);
-        const y = centerY + r * Math.sin(angle);
-        out[idxs[i]] = { x, y };
-      }
-    });
+    const n = Array.isArray(slice) ? slice.length : 0;
+    if (!n) return [];
+    const out = new Array(n);
+    const angleStep = (Math.PI * 2) / n;
+    const startAngle = -Math.PI / 2; // 첫 카드 12시 방향
+    const edgeMarginPct = 5;
+    const approxCardHalfW = 9;
+    const approxCardHalfH = 7;
+    const maxRadiusX = 50 - edgeMarginPct - approxCardHalfW;
+    const maxRadiusY = 50 - edgeMarginPct - approxCardHalfH;
+    const r = Math.max(16, Math.min(maxRadiusX, maxRadiusY));
+    for (let i = 0; i < n; i++) {
+      const theta = startAngle + i * angleStep;
+      out[i] = {
+        x: centerX + r * Math.cos(theta),
+        y: centerY + r * Math.sin(theta),
+      };
+    }
     return out;
   }
 
@@ -2172,6 +2175,10 @@
     let activePointerId = null;
     let startClientX = 0;
     let startClientY = 0;
+    let grabOffsetX = 0;
+    let grabOffsetY = 0;
+    let nodeWidthPx = 0;
+    let nodeHeightPx = 0;
 
     const onMove = (event) => {
       if (event.pointerId !== activePointerId) return;
@@ -2187,8 +2194,12 @@
       const rect = container.getBoundingClientRect();
       const w = rect.width || 1;
       const h = rect.height || 1;
-      const x = ((event.clientX - rect.left) / w) * 100;
-      const y = ((event.clientY - rect.top) / h) * 100;
+      const pointerX = event.clientX - rect.left;
+      const pointerY = event.clientY - rect.top;
+      const nodeLeft = pointerX - grabOffsetX;
+      const nodeTop = pointerY - grabOffsetY;
+      const x = ((nodeLeft + nodeWidthPx / 2) / w) * 100;
+      const y = ((nodeTop + nodeHeightPx / 2) / h) * 100;
       node.style.left = `${x}%`;
       node.style.top = `${y}%`;
       const index = Number(node.getAttribute("data-node-index"));
@@ -2237,6 +2248,11 @@
       if (ev.cancelable) ev.preventDefault();
       startClientX = ev.clientX;
       startClientY = ev.clientY;
+      const nodeRect = node.getBoundingClientRect();
+      grabOffsetX = ev.clientX - nodeRect.left;
+      grabOffsetY = ev.clientY - nodeRect.top;
+      nodeWidthPx = nodeRect.width || 1;
+      nodeHeightPx = nodeRect.height || 1;
       dragMoved = false;
       dragging = false;
       activePointerId = ev.pointerId;
